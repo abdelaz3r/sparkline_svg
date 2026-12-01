@@ -86,6 +86,20 @@ defmodule SparklineSvgAttrsTest do
              ~S'<svg height="100%" viewBox="0 0 200 50" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M2.0,48.0C31.4,41.1 168.6,8.9 198.0,2.0" data-visible="true" fill="none" stroke="black" stroke-linecap="round" stroke-width="0.25" /><circle cx="2.0" cy="48.0" data-date="2021-01-01" fill="black" r="1" /><circle cx="198.0" cy="2.0" data-date="2021-01-02" fill="black" r="1" /></svg>'
   end
 
+  test "to_svg!/1 escapes attribute values and placeholder content" do
+    assert SparklineSvg.new([], "aria-label": ~s(Sales "Q1" <b>&</b> 'test'))
+           |> SparklineSvg.set_placeholder("<script>alert('no data')</script>")
+           |> SparklineSvg.to_svg!() ==
+             ~S'<svg aria-label="Sales &quot;Q1&quot; &lt;b&gt;&amp;&lt;/b&gt; &#39;test&#39;" height="100%" viewBox="0 0 200 50" width="100%" xmlns="http://www.w3.org/2000/svg"><text text-anchor="middle" x="50%" y="50%">&lt;script&gt;alert(&#39;no data&#39;)&lt;/script&gt;</text></svg>'
+
+    labels = %{0 => ~s("Mon" & <Tue>), 1 => "Wed"}
+
+    assert SparklineSvg.new([1, 2], w: 10, h: 10, padding: 1)
+           |> SparklineSvg.show_dots("data-label": fn {x, _y} -> labels[x] end)
+           |> SparklineSvg.to_svg!() ==
+             ~S'<svg height="100%" viewBox="0 0 10 10" width="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="1.0" cy="9.0" data-label="&quot;Mon&quot; &amp; &lt;Tue&gt;" fill="black" r="1" /><circle cx="9.0" cy="1.0" data-label="Wed" fill="black" r="1" /></svg>'
+  end
+
   test "to_svg!/1 ignores computed attributes given as options" do
     assert SparklineSvg.new([1, 2])
            |> SparklineSvg.show_dots(cx: 5, cy: fn _ -> 5 end)

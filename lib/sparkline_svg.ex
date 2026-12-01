@@ -225,6 +225,8 @@ defmodule SparklineSvg do
   not rendered, which is a way to remove a default attribute without using a class (e.g.
   `SparklineSvg.show_area(sparkline, stroke: nil)`).
 
+  Attribute values and the placeholder content are escaped, so they can safely contain user data.
+
   ### Available options
 
   Use the following options to customize the chart:

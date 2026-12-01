@@ -38,7 +38,7 @@ defmodule SparklineSvg.Draw do
   defp placeholder(options) do
     %{internal: internal_opts, placeholder: %{options: attrs, content: content}} = options
 
-    render_tag("text", attrs, content, internal_opts)
+    render_tag("text", attrs, content |> to_string() |> escape(), internal_opts)
   end
 
   @spec dots(Datapoint.points(), SparklineSvg.opts()) :: iolist()
@@ -237,9 +237,22 @@ defmodule SparklineSvg.Draw do
   defp render_attributes(attributes, opts) do
     attributes
     |> Enum.reject(fn {_name, value} -> is_nil(value) end)
-    |> Enum.map(fn {name, value} -> {Atom.to_string(name), cast(value, opts)} end)
+    |> Enum.map(fn {name, value} -> {Atom.to_string(name), value |> cast(opts) |> escape()} end)
     |> Enum.sort()
     |> Enum.map(fn {name, value} -> [" ", name, ~s'="', value, ~s'"'] end)
+  end
+
+  @spec escape(iodata()) :: String.t()
+  defp escape(value) do
+    value
+    |> IO.iodata_to_binary()
+    |> String.replace(["&", "<", ">", "\"", "'"], fn
+      "&" -> "&amp;"
+      "<" -> "&lt;"
+      ">" -> "&gt;"
+      "\"" -> "&quot;"
+      "'" -> "&#39;"
+    end)
   end
 
   @spec join_cast(Datapoint.t() | Core.point(), SparklineSvg.opts()) :: iolist()
