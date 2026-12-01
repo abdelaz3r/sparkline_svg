@@ -23,16 +23,20 @@ defmodule SparklineSvg.Marker do
     "stroke-width": 0.25
   ]
 
+  @removed_opts [
+    stroke_width: :"stroke-width",
+    stroke_color: :stroke,
+    stroke_dasharray: :"stroke-dasharray",
+    fill_color: :fill
+  ]
+
   @spec new(SparklineSvg.marker()) :: t()
   @spec new(SparklineSvg.marker(), SparklineSvg.marker_options()) :: t()
-  def new(position, options \\ [])
+  def new(position, options \\ []) do
+    Attributes.check_removed!(options, @removed_opts, "SparklineSvg.add_marker/3")
+    defaults = if is_tuple(position), do: @default_range_opts, else: @default_single_opts
 
-  def new(position, options) when is_tuple(position) do
-    %Marker{position: position, options: Attributes.build(options, @default_range_opts)}
-  end
-
-  def new(position, options) do
-    %Marker{position: position, options: Attributes.build(options, @default_single_opts)}
+    %Marker{position: position, options: Attributes.build(options, defaults)}
   end
 
   @spec clean(list(t()), SparklineSvg.x()) :: {:ok, list(t())} | {:error, atom()}

@@ -79,11 +79,13 @@ defmodule SparklineSvg.ReferenceLine do
 
   @valid_types [:max, :min, :avg, :median]
   @default_opts [fill: "none", "stroke-width": 0.25, stroke: "rgba(0, 0, 0, 0.5)"]
+  @removed_opts [width: :"stroke-width", color: :stroke, dasharray: :"stroke-dasharray"]
 
   @doc false
   @spec new(SparklineSvg.ref_line()) :: ReferenceLine.t()
   @spec new(SparklineSvg.ref_line(), SparklineSvg.ref_line_options()) :: ReferenceLine.t()
   def new(type, options \\ []) do
+    Attributes.check_removed!(options, @removed_opts, "SparklineSvg.show_ref_line/3")
     options = Attributes.build(options, @default_opts)
 
     %ReferenceLine{type: type, value: nil, position: nil, options: options}

@@ -519,11 +519,16 @@ defmodule SparklineSvg do
   @default_internal_opts [w: 200, h: 50, precision: 3, sort: :asc, padding: 2, smoothing: 0.15]
   @internal_opts_keys Keyword.keys(@default_internal_opts)
   @default_svg_attrs [width: "100%", height: "100%"]
+  @removed_svg_opts [
+    placeholder: "SparklineSvg.set_placeholder/3",
+    placeholder_class: "the :class option of SparklineSvg.set_placeholder/3"
+  ]
 
   @doc since: "0.1.0"
   @spec new(datapoints()) :: t()
   @spec new(datapoints(), options()) :: t()
   def new(datapoints, options \\ []) do
+    Attributes.check_removed!(options, @removed_svg_opts, "SparklineSvg.new/2")
     {internal_opts, svg_opts} = Keyword.split(options, @internal_opts_keys)
     internal_opts = Keyword.merge(@default_internal_opts, internal_opts)
 
@@ -581,11 +586,13 @@ defmodule SparklineSvg do
   """
 
   @default_dots_opts [r: 1, fill: "black"]
+  @removed_dots_opts [radius: :r, color: :fill]
 
   @doc since: "0.1.0"
   @spec show_dots(t()) :: t()
   @spec show_dots(t(), dots_options()) :: t()
   def show_dots(sparkline, options \\ []) do
+    Attributes.check_removed!(options, @removed_dots_opts, "SparklineSvg.show_dots/2")
     dots_options = Attributes.build(options, @default_dots_opts)
 
     %SparklineSvg{sparkline | options: %{sparkline.options | dots: dots_options}}
@@ -612,11 +619,13 @@ defmodule SparklineSvg do
   """
 
   @default_line_opts ["stroke-width": 0.25, stroke: "black", fill: "none"]
+  @removed_line_opts [width: :"stroke-width", color: :stroke, dasharray: :"stroke-dasharray"]
 
   @doc since: "0.1.0"
   @spec show_line(t()) :: t()
   @spec show_line(t(), line_options()) :: t()
   def show_line(sparkline, options \\ []) do
+    Attributes.check_removed!(options, @removed_line_opts, "SparklineSvg.show_line/2")
     line_options = Attributes.build(options, @default_line_opts)
 
     %SparklineSvg{sparkline | options: %{sparkline.options | line: line_options}}
@@ -643,11 +652,13 @@ defmodule SparklineSvg do
   """
 
   @default_area_opts [fill: "rgba(0, 0, 0, 0.1)", stroke: "none"]
+  @removed_area_opts [color: :fill]
 
   @doc since: "0.1.0"
   @spec show_area(t()) :: t()
   @spec show_area(t(), area_options()) :: t()
   def show_area(sparkline, options \\ []) do
+    Attributes.check_removed!(options, @removed_area_opts, "SparklineSvg.show_area/2")
     area_options = Attributes.build(options, @default_area_opts)
 
     %SparklineSvg{sparkline | options: %{sparkline.options | area: area_options}}
