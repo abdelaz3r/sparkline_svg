@@ -600,7 +600,7 @@ defmodule SparklineSvg do
   @doc since: "0.1.0"
   @spec show_dots(t()) :: t()
   @spec show_dots(t(), dots_options()) :: t()
-  def show_dots(sparkline, options \\ []) do
+  def show_dots(%SparklineSvg{} = sparkline, options \\ []) do
     Attributes.check_removed!(options, @removed_dots_opts, "SparklineSvg.show_dots/2")
     dots_options = Attributes.build(options, @default_dots_opts)
 
@@ -633,7 +633,7 @@ defmodule SparklineSvg do
   @doc since: "0.1.0"
   @spec show_line(t()) :: t()
   @spec show_line(t(), line_options()) :: t()
-  def show_line(sparkline, options \\ []) do
+  def show_line(%SparklineSvg{} = sparkline, options \\ []) do
     Attributes.check_removed!(options, @removed_line_opts, "SparklineSvg.show_line/2")
     line_options = Attributes.build(options, @default_line_opts)
 
@@ -666,7 +666,7 @@ defmodule SparklineSvg do
   @doc since: "0.1.0"
   @spec show_area(t()) :: t()
   @spec show_area(t(), area_options()) :: t()
-  def show_area(sparkline, options \\ []) do
+  def show_area(%SparklineSvg{} = sparkline, options \\ []) do
     Attributes.check_removed!(options, @removed_area_opts, "SparklineSvg.show_area/2")
     area_options = Attributes.build(options, @default_area_opts)
 
@@ -697,7 +697,7 @@ defmodule SparklineSvg do
   @doc since: "0.2.0"
   @spec show_ref_line(t(), ref_line()) :: t()
   @spec show_ref_line(t(), ref_line(), ref_line_options()) :: t()
-  def show_ref_line(sparkline, type, options \\ []) do
+  def show_ref_line(%SparklineSvg{} = sparkline, type, options \\ []) do
     ref_line = ReferenceLine.new(type, options)
     ref_lines = Map.put(sparkline.ref_lines, type, ref_line)
 
@@ -729,7 +729,7 @@ defmodule SparklineSvg do
   @doc since: "1.0.0"
   @spec set_placeholder(t(), String.t()) :: t()
   @spec set_placeholder(t(), String.t(), placeholder_options()) :: t()
-  def set_placeholder(sparkline, content, options \\ []) do
+  def set_placeholder(%SparklineSvg{} = sparkline, content, options \\ []) do
     placeholder_options = Attributes.build(options, @default_placeholder_opts)
 
     %SparklineSvg{
@@ -780,7 +780,7 @@ defmodule SparklineSvg do
   @doc since: "0.5.0"
   @spec set_x_window(t()) :: t()
   @spec set_x_window(t(), window_options()) :: t()
-  def set_x_window(sparkline, options \\ []) do
+  def set_x_window(%SparklineSvg{} = sparkline, options \\ []) do
     window =
       @default_window_opts
       |> Keyword.merge(options)
@@ -823,7 +823,7 @@ defmodule SparklineSvg do
   @spec add_marker(t(), marker() | markers(), marker_options()) :: t()
   def add_marker(sparkline, markers, options \\ [])
 
-  def add_marker(sparkline, markers, options) when is_list(markers) do
+  def add_marker(%SparklineSvg{} = sparkline, markers, options) when is_list(markers) do
     markers = Enum.map(markers, fn marker -> Marker.new(marker, options) end)
     %SparklineSvg{sparkline | markers: markers ++ sparkline.markers}
   end
@@ -921,8 +921,8 @@ defmodule SparklineSvg do
   # Private functions
 
   @spec compute(t()) :: {:ok, t()} | {:error, atom()}
-  defp compute(sparkline) do
-    %{
+  defp compute(%SparklineSvg{} = sparkline) do
+    %SparklineSvg{
       datapoints: datapoints,
       markers: markers,
       ref_lines: ref_lines,

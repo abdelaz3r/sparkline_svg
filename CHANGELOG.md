@@ -3,6 +3,7 @@
 ## v1.0.0 (unreleased)
 
   * Breaking changes
+    * Elixir 1.17 or later is required (was 1.13)
     * Options are now the attributes of the SVG elements, and any valid attribute can be given
       ([#43](https://github.com/abdelaz3r/sparkline_svg/pull/43)). See the upgrade table below
     * The `:width` and `:height` options of `new/2` now set the attributes of the `<svg>` element

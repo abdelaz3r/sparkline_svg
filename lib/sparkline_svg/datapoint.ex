@@ -30,17 +30,19 @@ defmodule SparklineSvg.Datapoint do
         datapoints
         |> maybe_window(window)
         |> Enum.uniq_by(fn %{computed: {x, _}} -> x end)
-
-      datapoints =
-        case sort do
-          :asc -> Enum.sort_by(datapoints, fn %{computed: {x, _}} -> x end)
-          :desc -> Enum.sort_by(datapoints, fn %{computed: {x, _}} -> x end, :desc)
-          :none -> Enum.reverse(datapoints)
-        end
+        |> sort_by_x(sort)
 
       {:ok, datapoints, window, type}
     end
   end
+
+  @spec sort_by_x(Datapoint.points(), SparklineSvg.sort_options()) :: Datapoint.points()
+  defp sort_by_x(datapoints, :asc), do: Enum.sort_by(datapoints, fn %{computed: {x, _}} -> x end)
+
+  defp sort_by_x(datapoints, :desc),
+    do: Enum.sort_by(datapoints, fn %{computed: {x, _}} -> x end, :desc)
+
+  defp sort_by_x(datapoints, :none), do: Enum.reverse(datapoints)
 
   @spec ensure_datapoint_type(SparklineSvg.datapoints()) ::
           {Datapoint.points(), SparklineSvg.x()} | {{:error, atom()}, SparklineSvg.x()}
