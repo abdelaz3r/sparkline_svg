@@ -10,7 +10,7 @@ defmodule SparklineSvg.MixProject do
       name: "Sparkline SVG",
       description: "Sparkline SVG is an Elixir library to generate SVG sparkline charts.",
       version: @version,
-      elixir: "~> 1.13",
+      elixir: "~> 1.17",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       package: package(),
@@ -25,9 +25,12 @@ defmodule SparklineSvg.MixProject do
           {"LICENSE", [title: "License"]}
         ],
         authors: ["Gil Clavien"]
-      ],
-      preferred_cli_env: ["test.watch": :test]
+      ]
     ]
+  end
+
+  def cli do
+    [preferred_envs: ["test.watch": :test]]
   end
 
   # Run "mix help compile.app" to learn about applications.
