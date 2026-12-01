@@ -13,27 +13,23 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - elixir: 1.13.x
-            otp: 24
-            os: ubuntu-20.04
-          - elixir: 1.14.x
-            otp: 25
-            os: ubuntu-22.04
-          - elixir: 1.15.x
-            otp: 26
-            os: ubuntu-22.04
-          - elixir: 1.16.x
-            otp: 26
-            os: ubuntu-latest
-            warnings_as_errors: true
+          # OTP 25 has no prebuilt binaries for ubuntu-26.04 (ubuntu-latest)
           - elixir: 1.17.x
-            otp: 26
+            otp: 25
+            os: ubuntu-24.04
+          - elixir: 1.18.x
+            otp: 27
             os: ubuntu-latest
-            warnings_as_errors: true
+          - elixir: 1.19.x
+            otp: 28
+            os: ubuntu-latest
+          - elixir: 1.20.x
+            otp: 29
+            os: ubuntu-latest
     env:
       MIX_ENV: test
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - uses: erlef/setup-beam@v1
         with:
           otp-version: ${{matrix.otp}}
@@ -45,7 +41,7 @@ jobs:
           mix deps.unlock --all
           mix deps.get --only test
       - name: Cache build artifacts
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: |
             ~/.hex
@@ -53,7 +49,6 @@ jobs:
             _build
           key: ${{ matrix.otp }}-${{ matrix.elixir }}-build
       - run: mix compile --warnings-as-errors
-        if: matrix.warnings_as_errors
       - run: mix test
   lint:
     name: Format & credo
@@ -61,11 +56,11 @@ jobs:
     env:
       MIX_ENV: test
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - uses: erlef/setup-beam@v1
         with:
-          otp-version: 26
-          elixir-version: 1.17.x
+          otp-version: 29
+          elixir-version: 1.20.x
       - name: Install Dependencies
         run: |
           mix local.hex --force
@@ -81,23 +76,23 @@ jobs:
     env:
       MIX_ENV: test
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - uses: erlef/setup-beam@v1
         with:
-          otp-version: 26
-          elixir-version: 1.17.x
+          otp-version: 29
+          elixir-version: 1.20.x
       - name: Install Dependencies
         run: |
           mix local.hex --force
           mix local.rebar --force
           mix deps.get --only test
       - name: Cache build artifacts
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: |
             ~/.hex
             ~/.mix
             _build
-          key: dialyzer
+          key: dialyzer-29-1.20-${{ hashFiles('mix.lock') }}
       - name: Run dialyzer
-        run: mix dialyzer --halt-exit-status
+        run: mix dialyzer
