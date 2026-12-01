@@ -265,9 +265,14 @@ defmodule SparklineSvg do
 
   The dots are represented as `<circle>` elements in the SVG. You can customize the dots with any
   valid attribute for that svg element. Dots options values can be a `t:String.t/0`, a
-  `t:number/0`, or a function that takes a `t:SparklineSvg.Core.points/0` and return a
-  `t:number/0` or a `t:String.t/0`. `cx` and `cy` attributes can't be set as their values are
-  computed internally.
+  `t:number/0`, or a function called for each dot. The function receives the datapoint as an
+  `{x, y}` tuple with the values given to `SparklineSvg.new/2` (for a list of numbers, `x` is the
+  index of the value) and returns the value of the attribute. `cx` and `cy` attributes can't be
+  set as their values are computed internally.
+
+  ``` elixir
+  SparklineSvg.show_dots(sparkline, "data-label": fn {date, value} -> "#{date}: #{value}" end)
+  ```
 
   The following attributes have default values:
 
@@ -325,9 +330,13 @@ defmodule SparklineSvg do
 
   Reference lines are represented as `<line>` elements in the SVG. You can customize the reference
   lines with any valid attribute for that svg element. Reference line options values can be a
-  `t:String.t/0`, a `t:number/0`, or a function that takes a `t:SparklineSvg.Core.y()/0` and
-  return a `t:number/0` or a `t:String.t/0`. `x1`, `y1`, `x2`, and `y2` attributes can't be set as
-  their values are computed internally.
+  `t:String.t/0`, a `t:number/0`, or a function that receives the value of the reference line
+  (a `t:SparklineSvg.Core.y/0`) and returns the value of the attribute. `x1`, `y1`, `x2`, and `y2`
+  attributes can't be set as their values are computed internally.
+
+  ``` elixir
+  SparklineSvg.show_ref_line(sparkline, :avg, "data-value": fn y -> Float.round(y, 2) end)
+  ```
 
   The following attributes have default values for all reference lines:
 
@@ -435,7 +444,7 @@ defmodule SparklineSvg do
           )
 
   @typedoc "Keyword list of options for the dots of the chart."
-  @type dots_options :: list({atom(), option_value() | (Core.points() -> option_value())})
+  @type dots_options :: list({atom(), option_value() | ({x(), y()} -> option_value())})
 
   @typedoc "Keyword list of options for the line of the chart."
   @type line_options :: list({atom(), option_value()})
@@ -447,7 +456,7 @@ defmodule SparklineSvg do
   @type marker_options :: list({atom(), option_value()})
 
   @typedoc "Keyword list of options for a reference line."
-  @type ref_line_options :: list({atom(), option_value() | (Core.points() -> option_value())})
+  @type ref_line_options :: list({atom(), option_value() | (Core.y() -> option_value())})
 
   @typedoc "Keyword list of options for the x window."
   @type window_options :: list({:min, :auto | x()} | {:max, :auto | x()})
@@ -459,7 +468,7 @@ defmodule SparklineSvg do
   @type opt_padding :: %{top: number(), right: number(), bottom: number(), left: number()}
 
   @typedoc false
-  @type opts :: %{atom() => option_value() | (Core.points() -> option_value()) | opts() | nil}
+  @type opts :: %{atom() => option_value() | (term() -> option_value()) | opts() | nil}
 
   @typedoc false
   @type ref_lines :: %{optional(ref_line()) => ReferenceLine.t()}

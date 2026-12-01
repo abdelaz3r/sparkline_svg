@@ -45,21 +45,15 @@ defmodule SparklineSvg.Draw do
   defp dots(_datapoints, %{dots: nil}), do: ""
 
   defp dots(datapoints, options) do
-    %{internal: opts, dots: attrs} = options
+    %{internal: internal_opts, dots: attrs} = options
 
-    Enum.map(datapoints, fn %{source: {sx, sy}, computed: {cx, cy}} ->
+    Enum.map(datapoints, fn %{source: source, computed: {cx, cy}} ->
       attrs =
         attrs
-        |> Enum.map(fn
-          {name, value} when is_function(value) ->
-            {name, value.({cast(sx, opts), cast(sy, opts)})}
+        |> apply_functions(source)
+        |> Map.merge(%{cx: cx, cy: cy})
 
-          attr ->
-            attr
-        end)
-        |> Enum.into(%{cx: cx, cy: cy})
-
-      render_tag("circle", attrs, opts)
+      render_tag("circle", attrs, internal_opts)
     end)
   end
 
@@ -140,11 +134,8 @@ defmodule SparklineSvg.Draw do
 
     attrs =
       attrs
-      |> Enum.map(fn
-        {name, func} when is_function(func) -> {name, func.(cast(value, internal_opts))}
-        attr -> attr
-      end)
-      |> Enum.into(%{x1: padding.left, x2: width - padding.right, y1: y, y2: y})
+      |> apply_functions(value)
+      |> Map.merge(%{x1: padding.left, x2: width - padding.right, y1: y, y2: y})
 
     render_tag("line", attrs, internal_opts)
   end
@@ -215,6 +206,14 @@ defmodule SparklineSvg.Draw do
       :math.sqrt(:math.pow(length_x, 2) + :math.pow(length_y, 2)),
       :math.atan2(length_y, length_x)
     }
+  end
+
+  @spec apply_functions(map(), term()) :: map()
+  defp apply_functions(attrs, arg) do
+    Map.new(attrs, fn
+      {name, func} when is_function(func, 1) -> {name, func.(arg)}
+      attr -> attr
+    end)
   end
 
   @typep attr_value :: SparklineSvg.option_value() | iolist()
