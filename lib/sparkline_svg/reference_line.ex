@@ -44,15 +44,16 @@ defmodule SparklineSvg.ReferenceLine do
 
   custom_ref_line =
     fn points ->
-      Enum.sum_by(points, fn {_x, y} -> y end) / 3
+      sum = points |> Enum.map(fn {_x, y} -> y end) |> Enum.sum()
+      sum / 3
     end
 
   sparkline =
     [1, 2, 3, 1]
     |> SparklineSvg.new()
     |> SparklineSvg.show_line()
-    |> SparklineSvg.show_ref_line(fixed_ref_line, color: "blue")
-    |> SparklineSvg.show_ref_line(custom_ref_line, color: "red")
+    |> SparklineSvg.show_ref_line(fixed_ref_line, stroke: "blue")
+    |> SparklineSvg.show_ref_line(custom_ref_line, stroke: "red")
   ```
 
   Note that the custom function for a reference line will be called after the main checks and
@@ -61,11 +62,10 @@ defmodule SparklineSvg.ReferenceLine do
 
   alias SparklineSvg.Attributes
   alias SparklineSvg.Core
-  alias SparklineSvg.Datapoint
   alias SparklineSvg.ReferenceLine
 
   @typedoc "A reference line function."
-  @type ref_line_function :: (Datapoint.points() -> Core.y())
+  @type ref_line_function :: (Core.points() -> Core.y())
 
   @typedoc false
   @type t :: %ReferenceLine{
@@ -106,17 +106,15 @@ defmodule SparklineSvg.ReferenceLine do
 
   ## Examples
 
-      iex> points = [{1, 1}, {2, 2}, {3, 3}, {4, 1}]
-      iex> points = Enum.map(points, fn {x, y} -> %{computed: {x, y}} end)
-      iex> SparklineSvg.ReferenceLine.max(points)
+      iex> SparklineSvg.ReferenceLine.max([{1, 1}, {2, 2}, {3, 3}, {4, 1}])
       3
 
   """
 
   @doc since: "0.4.0"
-  @spec max(Datapoint.points()) :: Core.y()
+  @spec max(Core.points()) :: Core.y()
   def max(datapoints) do
-    %{computed: {_x, y}} = Enum.max_by(datapoints, fn %{computed: {_x, y}} -> y end)
+    {_x, y} = Enum.max_by(datapoints, fn {_x, y} -> y end)
     y
   end
 
@@ -125,17 +123,15 @@ defmodule SparklineSvg.ReferenceLine do
 
   ## Examples
 
-      iex> points = [{1, 1}, {2, 2}, {3, 3}, {4, 1}]
-      iex> points = Enum.map(points, fn {x, y} -> %{computed: {x, y}} end)
-      iex> SparklineSvg.ReferenceLine.min(points)
+      iex> SparklineSvg.ReferenceLine.min([{1, 1}, {2, 2}, {3, 3}, {4, 1}])
       1
 
   """
 
   @doc since: "0.4.0"
-  @spec min(Datapoint.points()) :: Core.y()
+  @spec min(Core.points()) :: Core.y()
   def min(datapoints) do
-    %{computed: {_x, y}} = Enum.min_by(datapoints, fn %{computed: {_x, y}} -> y end)
+    {_x, y} = Enum.min_by(datapoints, fn {_x, y} -> y end)
     y
   end
 
@@ -144,20 +140,16 @@ defmodule SparklineSvg.ReferenceLine do
 
   ## Examples
 
-      iex> points = [{1, 1}, {2, 2}, {3, 3}, {4, 1}]
-      iex> points = Enum.map(points, fn {x, y} -> %{computed: {x, y}} end)
-      iex> SparklineSvg.ReferenceLine.avg(points)
+      iex> SparklineSvg.ReferenceLine.avg([{1, 1}, {2, 2}, {3, 3}, {4, 1}])
       1.75
 
   """
 
   @doc since: "0.4.0"
-  @spec avg(Datapoint.points()) :: Core.y()
+  @spec avg(Core.points()) :: Core.y()
   def avg(datapoints) do
     {sum, count} =
-      Enum.reduce(datapoints, {0, 0}, fn %{computed: {_x, y}}, {sum, count} ->
-        {sum + y, count + 1}
-      end)
+      Enum.reduce(datapoints, {0, 0}, fn {_x, y}, {sum, count} -> {sum + y, count + 1} end)
 
     sum / count
   end
@@ -167,15 +159,13 @@ defmodule SparklineSvg.ReferenceLine do
 
   ## Examples
 
-      iex> points = [{1, 1}, {2, 2}, {3, 3}, {4, 1}]
-      iex> points = Enum.map(points, fn {x, y} -> %{computed: {x, y}} end)
-      iex> SparklineSvg.ReferenceLine.median(points)
+      iex> SparklineSvg.ReferenceLine.median([{1, 1}, {2, 2}, {3, 3}, {4, 1}])
       1.5
 
   """
 
   @doc since: "0.4.0"
-  @spec median(Datapoint.points()) :: Core.y()
+  @spec median(Core.points()) :: Core.y()
   def median(datapoints) do
     percentile(50).(datapoints)
   end
@@ -186,10 +176,8 @@ defmodule SparklineSvg.ReferenceLine do
 
   ## Examples
 
-      iex> points = [{1, 1}, {2, 2}, {3, 3}, {4, 1}]
-      iex> points = Enum.map(points, fn {x, y} -> %{computed: {x, y}} end)
       iex> percentile_99 = SparklineSvg.ReferenceLine.percentile(99)
-      iex> percentile_99.(points)
+      iex> percentile_99.([{1, 1}, {2, 2}, {3, 3}, {4, 1}])
       3
 
   """
@@ -204,11 +192,11 @@ defmodule SparklineSvg.ReferenceLine do
     end
   end
 
-  @spec find_interpolated_value(Datapoint.points(), number()) :: Core.y()
+  @spec find_interpolated_value(Core.points(), number()) :: Core.y()
   defp find_interpolated_value(_datapoints, index) when index < 1, do: 0
 
   defp find_interpolated_value(datapoints, index) do
-    sorted_values = Enum.map(datapoints, fn %{computed: {_x, y}} -> y end) |> Enum.sort()
+    sorted_values = datapoints |> Enum.map(fn {_x, y} -> y end) |> Enum.sort()
 
     case Enum.drop(sorted_values, max(0, trunc(index) - 1)) do
       [a, b | _] -> a + (index - trunc(index)) * (b - a)

@@ -113,12 +113,14 @@ defmodule SparklineSvg.Core do
         ) ::
           SparklineSvg.ref_lines()
   defp calc_resize_ref_lines(ref_lines, datapoints, min_max_y, options) do
+    points = Enum.map(datapoints, fn %{computed: point} -> point end)
+
     ref_lines
     |> Enum.map(fn {type, ref_line} ->
       value =
         cond do
-          is_atom(type) -> apply(ReferenceLine, type, [datapoints])
-          is_function(type, 1) -> type.(datapoints)
+          is_atom(type) -> apply(ReferenceLine, type, [points])
+          is_function(type, 1) -> type.(points)
         end
 
       position = resize_y(value, min_max_y, options)

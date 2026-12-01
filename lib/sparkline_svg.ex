@@ -420,7 +420,7 @@ defmodule SparklineSvg do
           | list({NaiveDateTime.t(), NaiveDateTime.t()})
 
   @typedoc "The type of reference line."
-  @type ref_line :: :max | :min | :avg | :median | (Datapoint.points() -> Core.y())
+  @type ref_line :: :max | :min | :avg | :median | (Core.points() -> Core.y())
 
   @typedoc "Padding options for the chart."
   @type padding ::
