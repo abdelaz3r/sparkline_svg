@@ -44,21 +44,23 @@ defmodule SparklineSvg.ReferenceLine do
 
   custom_ref_line =
     fn points ->
-      Enum.sum_by(points, fn {_x, y} -> y end) / 3
+      sum = points |> Enum.map(fn {_x, y} -> y end) |> Enum.sum()
+      sum / 3
     end
 
   sparkline =
     [1, 2, 3, 1]
     |> SparklineSvg.new()
     |> SparklineSvg.show_line()
-    |> SparklineSvg.show_ref_line(fixed_ref_line, color: "blue")
-    |> SparklineSvg.show_ref_line(custom_ref_line, color: "red")
+    |> SparklineSvg.show_ref_line(fixed_ref_line, stroke: "blue")
+    |> SparklineSvg.show_ref_line(custom_ref_line, stroke: "red")
   ```
 
   Note that the custom function for a reference line will be called after the main checks and
   transformations of the data points. No further checks are performed on the returned value.
   """
 
+  alias SparklineSvg.Attributes
   alias SparklineSvg.Core
   alias SparklineSvg.ReferenceLine
 
@@ -66,34 +68,25 @@ defmodule SparklineSvg.ReferenceLine do
   @type ref_line_function :: (Core.points() -> Core.y())
 
   @typedoc false
-  @type ref_line_opts :: %{
-          width: String.t(),
-          color: String.t(),
-          dasharray: String.t(),
-          class: nil | String.t()
-        }
-
-  @typedoc false
   @type t :: %ReferenceLine{
           type: SparklineSvg.ref_line(),
           value: nil | number(),
           position: nil | number(),
-          options: ref_line_opts()
+          options: map()
         }
   @enforce_keys [:type, :value, :position, :options]
   defstruct [:type, :value, :position, :options]
 
   @valid_types [:max, :min, :avg, :median]
-  @default_opts [width: 0.25, color: "rgba(0, 0, 0, 0.5)", dasharray: "", class: nil]
+  @default_opts [fill: "none", "stroke-width": 0.25, stroke: "rgba(0, 0, 0, 0.5)"]
+  @removed_opts [width: :"stroke-width", color: :stroke, dasharray: :"stroke-dasharray"]
 
   @doc false
   @spec new(SparklineSvg.ref_line()) :: ReferenceLine.t()
   @spec new(SparklineSvg.ref_line(), SparklineSvg.ref_line_options()) :: ReferenceLine.t()
   def new(type, options \\ []) do
-    options =
-      @default_opts
-      |> Keyword.merge(options)
-      |> Map.new()
+    Attributes.check_removed!(options, @removed_opts, "SparklineSvg.show_ref_line/3")
+    options = Attributes.build(options, @default_opts)
 
     %ReferenceLine{type: type, value: nil, position: nil, options: options}
   end
@@ -205,7 +198,7 @@ defmodule SparklineSvg.ReferenceLine do
   defp find_interpolated_value(_datapoints, index) when index < 1, do: 0
 
   defp find_interpolated_value(datapoints, index) do
-    sorted_values = Enum.map(datapoints, &elem(&1, 1)) |> Enum.sort()
+    sorted_values = datapoints |> Enum.map(fn {_x, y} -> y end) |> Enum.sort()
 
     case Enum.drop(sorted_values, max(0, trunc(index) - 1)) do
       [a, b | _] -> a + (index - trunc(index)) * (b - a)

@@ -1,5 +1,52 @@
 # Changelog
 
+## v1.0.0 (unreleased)
+
+  * Breaking changes
+    * Options are now the attributes of the SVG elements, and any valid attribute can be given
+      ([#43](https://github.com/abdelaz3r/sparkline_svg/pull/43)). See the upgrade table below
+    * The `:width` and `:height` options of `new/2` now set the attributes of the `<svg>` element
+      (defaults to `"100%"`); the internal dimensions of the chart are set with `:w` and `:h`
+    * The placeholder is set with `set_placeholder/3` instead of the `:placeholder` and
+      `:placeholder_class` options of `new/2`
+      ([#42](https://github.com/abdelaz3r/sparkline_svg/pull/42))
+    * Options removed in this version raise an `ArgumentError` naming their replacement
+    * Attribute values and placeholder content are escaped
+    * Attributes are rendered in alphabetical order, so the output is not byte-for-byte identical
+      to v0.5.0
+  * Enhancements
+    * Dots and reference line attributes can be functions, called with the `{x, y}` datapoint for
+      dots and with the value of the line for reference lines
+    * Default attributes are not rendered when a `:class` is set, while attributes given
+      explicitly are always rendered
+    * An attribute set to `nil` is not rendered, which allows removing a default attribute
+    * Attribute values can be atoms or any value implementing `String.Chars`
+
+### Upgrading from v0.5.0
+
+| Function          | v0.5.0 option        | v1.0.0 option                          |
+| ----------------- | -------------------- | -------------------------------------- |
+| `new/2`           | `:width`, `:height`  | `:w`, `:h`                             |
+| `new/2`           | `:placeholder`       | `set_placeholder/3`                    |
+| `new/2`           | `:placeholder_class` | `:class` option of `set_placeholder/3` |
+| `show_dots/2`     | `:radius`            | `:r`                                   |
+| `show_dots/2`     | `:color`             | `:fill`                                |
+| `show_line/2`     | `:width`             | `:"stroke-width"`                      |
+| `show_line/2`     | `:color`             | `:stroke`                              |
+| `show_line/2`     | `:dasharray`         | `:"stroke-dasharray"`                  |
+| `show_area/2`     | `:color`             | `:fill`                                |
+| `add_marker/3`    | `:stroke_width`      | `:"stroke-width"`                      |
+| `add_marker/3`    | `:stroke_color`      | `:stroke`                              |
+| `add_marker/3`    | `:stroke_dasharray`  | `:"stroke-dasharray"`                  |
+| `add_marker/3`    | `:fill_color`        | `:fill`                                |
+| `show_ref_line/3` | `:width`             | `:"stroke-width"`                      |
+| `show_ref_line/3` | `:color`             | `:stroke`                              |
+| `show_ref_line/3` | `:dasharray`         | `:"stroke-dasharray"`                  |
+
+All the removed options raise an `ArgumentError`, except `:width` and `:height` of `new/2` which
+are still valid but now set the size of the `<svg>` element instead of the internal dimensions of
+the chart: replace them with `:w` and `:h`.
+
 ## v0.5.0 (2024-03-25)
 
   * Enhancements

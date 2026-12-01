@@ -103,6 +103,21 @@ defmodule SparklineSvgMRefLineTest do
     assert sparkline.ref_lines[fixed].value == 0.33
   end
 
+  test "custom ref line receives {x, y} points" do
+    last_y = fn points -> points |> List.last() |> elem(1) end
+    sum_x = fn points -> points |> Enum.map(fn {x, _y} -> x end) |> Enum.sum() end
+
+    {:ok, sparkline} =
+      [5, 1, 3]
+      |> SparklineSvg.new()
+      |> SparklineSvg.show_ref_line(last_y)
+      |> SparklineSvg.show_ref_line(sum_x)
+      |> SparklineSvg.dry_run()
+
+    assert sparkline.ref_lines[last_y].value == 3
+    assert sparkline.ref_lines[sum_x].value == 3
+  end
+
   test "custom ref line with empty chart" do
     fun = fn _ -> 7 end
 

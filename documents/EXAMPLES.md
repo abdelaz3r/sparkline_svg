@@ -22,10 +22,10 @@ marker_area = {10, 15}
 ``` elixir
 data
 |> SparklineSvg.new(smoothing: 0.05, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgba(6, 182, 212, 0.5)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(6, 182, 212, 0.2)")
-|> SparklineSvg.add_marker(marker, stroke_color: "rgba(236, 72, 153, 0.8)", stroke_width: 0.4)
-|> SparklineSvg.add_marker(marker_area, stroke_color: "rgba(236, 72, 153, 0.4)", stroke_width: 0.4, fill_color: "rgba(236, 72, 153, 0.2)")
+|> SparklineSvg.show_line(stroke: "rgba(6, 182, 212, 0.5)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(6, 182, 212, 0.2)")
+|> SparklineSvg.add_marker(marker, stroke: "rgba(236, 72, 153, 0.8)", "stroke-width": 0.4)
+|> SparklineSvg.add_marker(marker_area, stroke: "rgba(236, 72, 153, 0.4)", "stroke-width": 0.4, fill: "rgba(236, 72, 153, 0.2)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -37,10 +37,10 @@ data
 ``` elixir
 data
 |> SparklineSvg.new(smoothing: 0.05, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgb(22, 197, 245)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(22, 197, 245, 0.4)")
-|> SparklineSvg.add_marker(marker, stroke_color: "rgba(255, 68, 166, 0.6)", stroke_width: 0.4)
-|> SparklineSvg.add_marker(marker_area, stroke_color: "rgba(255, 68, 166, 0.4)", stroke_width: 0.4, fill_color: "rgba(255, 68, 166, 0.3)")
+|> SparklineSvg.show_line(stroke: "rgb(22, 197, 245)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(22, 197, 245, 0.4)")
+|> SparklineSvg.add_marker(marker, stroke: "rgba(255, 68, 166, 0.6)", "stroke-width": 0.4)
+|> SparklineSvg.add_marker(marker_area, stroke: "rgba(255, 68, 166, 0.4)", "stroke-width": 0.4, fill: "rgba(255, 68, 166, 0.3)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -58,10 +58,10 @@ data
 ``` elixir
 data
 |> SparklineSvg.new(smoothing: 0.05, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgba(13, 148, 136, 0.5)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(13, 148, 136, 0.2)")
-|> SparklineSvg.add_marker(marker, stroke_color: "rgba(236, 72, 153, 0.8)", stroke_width: 0.4)
-|> SparklineSvg.add_marker(marker_area, stroke_color: "rgba(236, 72, 153, 0.4)", stroke_width: 0.4, fill_color: "rgba(236, 72, 153, 0.2)")
+|> SparklineSvg.show_line(stroke: "rgba(13, 148, 136, 0.5)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(13, 148, 136, 0.2)")
+|> SparklineSvg.add_marker(marker, stroke: "rgba(236, 72, 153, 0.8)", "stroke-width": 0.4)
+|> SparklineSvg.add_marker(marker_area, stroke: "rgba(236, 72, 153, 0.4)", "stroke-width": 0.4, fill: "rgba(236, 72, 153, 0.2)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -73,10 +73,10 @@ data
 ``` elixir
 data
 |> SparklineSvg.new(smoothing: 0.05, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgb(23, 227, 209)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(23, 227, 209, 0.4)")
-|> SparklineSvg.add_marker(marker, stroke_color: "rgba(255, 68, 166, 0.6)", stroke_width: 0.4)
-|> SparklineSvg.add_marker(marker_area, stroke_color: "rgba(255, 68, 166, 0.4)", stroke_width: 0.4, fill_color: "rgba(255, 68, 166, 0.3)")
+|> SparklineSvg.show_line(stroke: "rgb(23, 227, 209)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(23, 227, 209, 0.4)")
+|> SparklineSvg.add_marker(marker, stroke: "rgba(255, 68, 166, 0.6)", "stroke-width": 0.4)
+|> SparklineSvg.add_marker(marker_area, stroke: "rgba(255, 68, 166, 0.4)", "stroke-width": 0.4, fill: "rgba(255, 68, 166, 0.3)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -94,10 +94,10 @@ data
 ``` elixir
 data
 |> SparklineSvg.new(smoothing: 0.05, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgba(67, 56, 202, 0.5)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(67, 56, 202, 0.2)")
-|> SparklineSvg.add_marker(marker, stroke_color: "rgba(236, 72, 153, 0.8)", stroke_width: 0.4)
-|> SparklineSvg.add_marker(marker_area, stroke_color: "rgba(236, 72, 153, 0.4)", stroke_width: 0.4, fill_color: "rgba(236, 72, 153, 0.2)")
+|> SparklineSvg.show_line(stroke: "rgba(67, 56, 202, 0.5)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(67, 56, 202, 0.2)")
+|> SparklineSvg.add_marker(marker, stroke: "rgba(236, 72, 153, 0.8)", "stroke-width": 0.4)
+|> SparklineSvg.add_marker(marker_area, stroke: "rgba(236, 72, 153, 0.4)", "stroke-width": 0.4, fill: "rgba(236, 72, 153, 0.2)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -109,10 +109,10 @@ data
 ``` elixir
 data
 |> SparklineSvg.new(smoothing: 0.05, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgb(102, 89, 255)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(102, 89, 255, 0.4)")
-|> SparklineSvg.add_marker(marker, stroke_color: "rgba(255, 68, 166, 0.6)", stroke_width: 0.4)
-|> SparklineSvg.add_marker(marker_area, stroke_color: "rgba(255, 68, 166, 0.4)", stroke_width: 0.4, fill_color: "rgba(255, 68, 166, 0.3)")
+|> SparklineSvg.show_line(stroke: "rgb(102, 89, 255)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(102, 89, 255, 0.4)")
+|> SparklineSvg.add_marker(marker, stroke: "rgba(255, 68, 166, 0.6)", "stroke-width": 0.4)
+|> SparklineSvg.add_marker(marker_area, stroke: "rgba(255, 68, 166, 0.4)", "stroke-width": 0.4, fill: "rgba(255, 68, 166, 0.3)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -130,10 +130,10 @@ data
 ``` elixir
 data
 |> SparklineSvg.new(smoothing: 0.05, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgb(0, 0, 0)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(0, 0, 0, 0.9)")
-|> SparklineSvg.add_marker(marker, stroke_color: "rgb(243, 244, 246", stroke_width: 0.4)
-|> SparklineSvg.add_marker(marker_area, stroke_color: "rgba(243, 244, 246, 0.8)", stroke_width: 0.4, fill_color: "rgba(243, 244, 246, 0.1)")
+|> SparklineSvg.show_line(stroke: "rgb(0, 0, 0)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(0, 0, 0, 0.9)")
+|> SparklineSvg.add_marker(marker, stroke: "rgb(243, 244, 246)", "stroke-width": 0.4)
+|> SparklineSvg.add_marker(marker_area, stroke: "rgba(243, 244, 246, 0.8)", "stroke-width": 0.4, fill: "rgba(243, 244, 246, 0.1)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -145,10 +145,10 @@ data
 ``` elixir
 data
 |> SparklineSvg.new(smoothing: 0.05, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgb(240, 240, 240)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(240, 240, 240, 0.9)")
-|> SparklineSvg.add_marker(marker, stroke_color: "rgba(40, 40, 40, 0.9)", stroke_width: 0.4)
-|> SparklineSvg.add_marker(marker_area, stroke_color: "rgba(40, 40, 40, 0.8)", stroke_width: 0.4, fill_color: "rgba(40, 40, 40, 0.3)")
+|> SparklineSvg.show_line(stroke: "rgb(240, 240, 240)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(240, 240, 240, 0.9)")
+|> SparklineSvg.add_marker(marker, stroke: "rgba(40, 40, 40, 0.9)", "stroke-width": 0.4)
+|> SparklineSvg.add_marker(marker_area, stroke: "rgba(40, 40, 40, 0.8)", "stroke-width": 0.4, fill: "rgba(40, 40, 40, 0.3)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -165,9 +165,9 @@ data
 ### Light theme
 ``` elixir
 data
-|> SparklineSvg.new(width: 200, height: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgba(245, 158, 11, 0.5)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(245, 158, 11, 0.2)")
+|> SparklineSvg.new(w: 200, h: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
+|> SparklineSvg.show_line(stroke: "rgba(245, 158, 11, 0.5)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(245, 158, 11, 0.2)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -178,9 +178,9 @@ data
 ### Dark theme
 ``` elixir
 data
-|> SparklineSvg.new(width: 200, height: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgba(255, 165, 22, 0.8)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(255, 165, 22, 0.4)")
+|> SparklineSvg.new(w: 200, h: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
+|> SparklineSvg.show_line(stroke: "rgba(255, 165, 22, 0.8)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(255, 165, 22, 0.4)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -197,9 +197,9 @@ data
 ### Light theme
 ``` elixir
 data
-|> SparklineSvg.new(width: 200, height: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgba(34, 197, 94, 0.5)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(34, 197, 94, 0.2)")
+|> SparklineSvg.new(w: 200, h: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
+|> SparklineSvg.show_line(stroke: "rgba(34, 197, 94, 0.5)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(34, 197, 94, 0.2)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -210,9 +210,9 @@ data
 ### Dark theme
 ``` elixir
 data
-|> SparklineSvg.new(width: 200, height: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgba(40, 255, 118, 0.8)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(40, 255, 118, 0.4)")
+|> SparklineSvg.new(w: 200, h: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
+|> SparklineSvg.show_line(stroke: "rgba(40, 255, 118, 0.8)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(40, 255, 118, 0.4)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -229,9 +229,9 @@ data
 ### Light theme
 ``` elixir
 data
-|> SparklineSvg.new(width: 200, height: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgba(14, 165, 233, 0.5)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(14, 165, 233, 0.2)")
+|> SparklineSvg.new(w: 200, h: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
+|> SparklineSvg.show_line(stroke: "rgba(14, 165, 233, 0.5)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(14, 165, 233, 0.2)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -242,9 +242,9 @@ data
 ### Dark theme
 ``` elixir
 data
-|> SparklineSvg.new(width: 200, height: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgba(18, 181, 255, 0.8)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(18, 181, 255, 0.4)")
+|> SparklineSvg.new(w: 200, h: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
+|> SparklineSvg.show_line(stroke: "rgba(18, 181, 255, 0.8)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(18, 181, 255, 0.4)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -261,9 +261,9 @@ data
 ### Light theme
 ``` elixir
 data
-|> SparklineSvg.new(width: 200, height: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgba(168, 85, 247, 0.5)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(168, 85, 247, 0.2)")
+|> SparklineSvg.new(w: 200, h: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
+|> SparklineSvg.show_line(stroke: "rgba(168, 85, 247, 0.5)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(168, 85, 247, 0.2)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -274,9 +274,9 @@ data
 ### Dark theme
 ``` elixir
 data
-|> SparklineSvg.new(width: 200, height: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgba(173, 98, 255, 0.8)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(173, 98, 255, 0.4)")
+|> SparklineSvg.new(w: 200, h: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
+|> SparklineSvg.show_line(stroke: "rgba(173, 98, 255, 0.8)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(173, 98, 255, 0.4)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -293,9 +293,9 @@ data
 ### Light theme
 ``` elixir
 data
-|> SparklineSvg.new(width: 200, height: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgba(244, 63, 94, 0.5)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(244, 63, 94, 0.2)")
+|> SparklineSvg.new(w: 200, h: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
+|> SparklineSvg.show_line(stroke: "rgba(244, 63, 94, 0.5)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(244, 63, 94, 0.2)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -306,9 +306,9 @@ data
 ### Dark theme
 ``` elixir
 data
-|> SparklineSvg.new(width: 200, height: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
-|> SparklineSvg.show_line(color: "rgba(255, 83, 112, 0.8)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(255, 83, 112, 0.4)")
+|> SparklineSvg.new(w: 200, h: 30, smoothing: 0, padding: [top: 5, left: 0, right: 0])
+|> SparklineSvg.show_line(stroke: "rgba(255, 83, 112, 0.8)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(255, 83, 112, 0.4)")
 |> SparklineSvg.to_svg!()
 ```
 

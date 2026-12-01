@@ -1,41 +1,42 @@
 defmodule SparklineSvg.Marker do
   @moduledoc false
 
+  alias SparklineSvg.Attributes
   alias SparklineSvg.Marker
   alias SparklineSvg.Type
 
-  @type marker_opts :: %{
-          fill_color: String.t(),
-          stroke_color: String.t(),
-          stroke_width: String.t(),
-          stroke_dasharray: String.t(),
-          class: nil | String.t()
-        }
-
   @type t :: %Marker{
           position: SparklineSvg.marker(),
-          options: marker_opts()
+          options: map()
         }
   @enforce_keys [:position, :options]
   defstruct [:position, :options]
 
-  @default_opts [
-    fill_color: "rgba(255, 0, 0, 0.1)",
-    stroke_color: "red",
-    stroke_width: 0.25,
-    stroke_dasharray: "",
-    class: nil
+  @default_single_opts [
+    stroke: "red",
+    "stroke-width": 0.25
+  ]
+
+  @default_range_opts [
+    fill: "rgba(255, 0, 0, 0.1)",
+    stroke: "red",
+    "stroke-width": 0.25
+  ]
+
+  @removed_opts [
+    stroke_width: :"stroke-width",
+    stroke_color: :stroke,
+    stroke_dasharray: :"stroke-dasharray",
+    fill_color: :fill
   ]
 
   @spec new(SparklineSvg.marker()) :: t()
   @spec new(SparklineSvg.marker(), SparklineSvg.marker_options()) :: t()
   def new(position, options \\ []) do
-    options =
-      @default_opts
-      |> Keyword.merge(options)
-      |> Map.new()
+    Attributes.check_removed!(options, @removed_opts, "SparklineSvg.add_marker/3")
+    defaults = if is_tuple(position), do: @default_range_opts, else: @default_single_opts
 
-    %Marker{position: position, options: options}
+    %Marker{position: position, options: Attributes.build(options, defaults)}
   end
 
   @spec clean(list(t()), SparklineSvg.x()) :: {:ok, list(t())} | {:error, atom()}
