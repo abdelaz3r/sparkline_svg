@@ -91,7 +91,7 @@ defmodule SparklineSvg.Core do
 
   @spec resize_markers(list(Marker.t()), min_max(), SparklineSvg.opts()) :: list(Marker.t())
   defp resize_markers(markers, min_max_x, options) do
-    Enum.map(markers, fn marker ->
+    Enum.map(markers, fn %Marker{} = marker ->
       case marker.position do
         {x1, x2} ->
           x1 = resize_x(x1, min_max_x, options)
@@ -116,7 +116,7 @@ defmodule SparklineSvg.Core do
     points = Enum.map(datapoints, fn %{computed: point} -> point end)
 
     ref_lines
-    |> Enum.map(fn {type, ref_line} ->
+    |> Enum.map(fn {type, %ReferenceLine{} = ref_line} ->
       value =
         cond do
           is_atom(type) -> apply(ReferenceLine, type, [points])
