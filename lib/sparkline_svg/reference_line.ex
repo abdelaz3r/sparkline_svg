@@ -64,7 +64,7 @@ defmodule SparklineSvg.ReferenceLine do
   alias SparklineSvg.ReferenceLine
 
   @typedoc "A reference line function."
-  @type ref_line_function :: (Datapoint.t() -> Core.y())
+  @type ref_line_function :: (Datapoint.points() -> Core.y())
 
   @typedoc false
   @type t :: %ReferenceLine{
@@ -116,7 +116,7 @@ defmodule SparklineSvg.ReferenceLine do
   """
 
   @doc since: "0.4.0"
-  @spec max(Datapoint.t()) :: Core.y()
+  @spec max(Datapoint.points()) :: Core.y()
   def max(datapoints) do
     %{computed: {_x, y}} = Enum.max_by(datapoints, fn %{computed: {_x, y}} -> y end)
     y
@@ -135,7 +135,7 @@ defmodule SparklineSvg.ReferenceLine do
   """
 
   @doc since: "0.4.0"
-  @spec min(Datapoint.t()) :: Core.y()
+  @spec min(Datapoint.points()) :: Core.y()
   def min(datapoints) do
     %{computed: {_x, y}} = Enum.min_by(datapoints, fn %{computed: {_x, y}} -> y end)
     y
@@ -154,7 +154,7 @@ defmodule SparklineSvg.ReferenceLine do
   """
 
   @doc since: "0.4.0"
-  @spec avg(Datapoint.t()) :: Core.y()
+  @spec avg(Datapoint.points()) :: Core.y()
   def avg(datapoints) do
     {sum, count} =
       Enum.reduce(datapoints, {0, 0}, fn %{computed: {_x, y}}, {sum, count} ->
@@ -177,7 +177,7 @@ defmodule SparklineSvg.ReferenceLine do
   """
 
   @doc since: "0.4.0"
-  @spec median(Datapoint.t()) :: Core.y()
+  @spec median(Datapoint.points()) :: Core.y()
   def median(datapoints) do
     percentile(50).(datapoints)
   end
@@ -206,7 +206,7 @@ defmodule SparklineSvg.ReferenceLine do
     end
   end
 
-  @spec find_interpolated_value(Datapoint.t(), number()) :: Core.y()
+  @spec find_interpolated_value(Datapoint.points(), number()) :: Core.y()
   defp find_interpolated_value(_datapoints, index) when index < 1, do: 0
 
   defp find_interpolated_value(datapoints, index) do
