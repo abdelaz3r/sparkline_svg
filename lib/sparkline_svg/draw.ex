@@ -1,8 +1,8 @@
 defmodule SparklineSvg.Draw do
   @moduledoc false
 
-  alias SparklineSvg.Datapoint
   alias SparklineSvg.Core
+  alias SparklineSvg.Datapoint
   alias SparklineSvg.Marker
   alias SparklineSvg.ReferenceLine
 

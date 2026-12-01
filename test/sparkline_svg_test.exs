@@ -120,12 +120,14 @@ defmodule SparklineSvgTest do
              %Datapoint{source: {now_plus_one, 2}, computed: {198.0, 2.0}}
            ]
 
-    data = [{Date.utc_today(), 1}, {Date.utc_today() |> Date.add(1), 2}]
+    today = Date.utc_today()
+    tomorrow = Date.add(today, 1)
+    data = [{today, 1}, {tomorrow, 2}]
     {:ok, sparkline} = SparklineSvg.new(data) |> SparklineSvg.dry_run()
 
     assert sparkline.datapoints == [
-             %Datapoint{source: {~D[2024-07-28], 1}, computed: {2.0, 48.0}},
-             %Datapoint{source: {~D[2024-07-29], 2}, computed: {198.0, 2.0}}
+             %Datapoint{source: {today, 1}, computed: {2.0, 48.0}},
+             %Datapoint{source: {tomorrow, 2}, computed: {198.0, 2.0}}
            ]
 
     now = DateTime.utc_now()
