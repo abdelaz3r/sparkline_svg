@@ -15,13 +15,13 @@ defmodule SparklineSvg do
   ``` elixir
   # Datapoints and general options
   datapoints = [1, 3, 2, 2, 5]
-  options = [width: 200, height: 40]
+  options = [w: 200, h: 40]
 
   # A very simple line chart
   sparkline = SparklineSvg.new(datapoints, options)
 
   # Display what you want
-  line_options = [width: 0.3, color: "green"]
+  line_options = ["stroke-width": 0.3, stroke: "green"]
   sparkline = SparklineSvg.show_line(sparkline, line_options)
 
   # Render the chart to an SVG string
@@ -154,7 +154,7 @@ defmodule SparklineSvg do
   ``` elixir
   svg =
     [3, 2, 4, 1, 5, 1, 4]
-    |> SparklineSvg.new(width: 100, height: 40, padding: 0.5)
+    |> SparklineSvg.new(w: 100, h: 40, padding: 0.5)
     |> SparklineSvg.set_placeholder("No data")
     |> SparklineSvg.show_dots(r: 0.1, fill: "rgb(255, 255, 255)")
     |> SparklineSvg.show_line(stroke: "rgb(166, 218, 149)", "stroke-width": 0.5)
@@ -168,7 +168,7 @@ defmodule SparklineSvg do
   ``` elixir
   svg =
     [3, 2, 4, 1, 5, 1, 4]
-    |> SparklineSvg.new(width: 100, height: 40, padding: 0.5)
+    |> SparklineSvg.new(w: 100, h: 40, padding: 0.5)
     |> SparklineSvg.set_placeholder("No data", class: "sparkline")
     |> SparklineSvg.show_dots(class: "sparkline-dots")
     |> SparklineSvg.show_line(class: "sparkline-line")
@@ -192,7 +192,7 @@ defmodule SparklineSvg do
   ``` elixir
   svg =
     [3, 2, 4, 1, 5, 1, 4]
-    |> SparklineSvg.new(width: 100, height: 40, padding: 0.5)
+    |> SparklineSvg.new(w: 100, h: 40, padding: 0.5)
     |> SparklineSvg.set_placeholder("No data", class: "fill-red")
     |> SparklineSvg.show_dots(class: "fill-green")
     |> SparklineSvg.show_line(class: "stroke-green stroke-[0.5px] fill-transparent")
@@ -204,6 +204,13 @@ defmodule SparklineSvg do
   <!-- tabs-close -->
 
   See the [examples](EXAMPLES.md) page for more complex examples.
+
+  > #### Upgrading from 0.x {: .info}
+  >
+  > Since v1.0.0, options are the SVG attributes of the elements (e.g. `:stroke` and
+  > `:"stroke-width"` instead of `:color` and `:width` for the line), and the internal dimensions
+  > of the chart are set with `:w` and `:h`. Removed options raise an `ArgumentError` naming their
+  > replacement. See the [changelog](CHANGELOG.md) for the full list.
 
   ### Type of options
 
@@ -315,6 +322,8 @@ defmodule SparklineSvg do
 
   - `:fill` - the color of the area under the line, defaults to `"rgba(0, 0, 0, 0.1)"`,
     [nullified](`m:SparklineSvg#module-type-of-options`).
+  - `:stroke` - the stroke color of the area, defaults to `"none"`,
+    [nullified](`m:SparklineSvg#module-type-of-options`).
 
   ### Marker options
 
@@ -367,8 +376,8 @@ defmodule SparklineSvg do
 
   ### Placeholder options
 
-  Placeholder is represented a as a `<text>` element. You can customize the placeholder with any
-  valid attribute for this svg elements. Placeholder options values can be a `t:String.t/0` or a
+  The placeholder is represented as a `<text>` element. You can customize the placeholder with any
+  valid attribute for that svg element. Placeholder options values can be a `t:String.t/0` or a
   `t:number/0`.
 
   The following attributes have default values:
@@ -717,7 +726,7 @@ defmodule SparklineSvg do
 
   @default_placeholder_opts [x: "50%", y: "50%", "text-anchor": "middle"]
 
-  @doc since: "0.x.0"
+  @doc since: "1.0.0"
   @spec set_placeholder(t(), String.t()) :: t()
   @spec set_placeholder(t(), String.t(), placeholder_options()) :: t()
   def set_placeholder(sparkline, content, options \\ []) do

@@ -55,7 +55,7 @@ display the same amount of data.
 
 Sparkline SVG allows you to customize the chart showing or hiding the dots, the line, and the area
 under the line. There are two ways to customize the chart:
-- Using the options like color or width.
+- Using options, which are the attributes of the SVG elements, like `stroke` or `fill`.
 - Using the CSS classes option to give classes to SVG elements and then using CSS to style them.
 
 For all the customization options, visit the
@@ -66,13 +66,13 @@ For all the customization options, visit the
 ``` elixir
 # Datapoints and general options
 datapoints = [1, 3, 2, 2, 5]
-options = [width: 100, height: 40]
+options = [w: 100, h: 40]
 
 # A very simple line chart
 sparkline = SparklineSvg.new(datapoints, options)
 
 # Display what you want
-line_options = [width: 0.25, color: "black"]
+line_options = ["stroke-width": 0.25, stroke: "black"]
 sparkline = SparklineSvg.show_line(sparkline, line_options)
 
 # Render the chart to an SVG string
@@ -116,10 +116,10 @@ marker_area = {10, 15}
 
 data
 |> SparklineSvg.new(smoothing: 0.05)
-|> SparklineSvg.show_line(color: "rgba(6, 182, 212, 0.5)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(6, 182, 212, 0.2)")
-|> SparklineSvg.add_marker(marker, stroke_color: "rgba(236, 72, 153, 0.8)", stroke_width: 0.4)
-|> SparklineSvg.add_marker(marker_area, stroke_color: "rgba(236, 72, 153, 0.4)", stroke_width: 0.4, fill_color: "rgba(236, 72, 153, 0.2)")
+|> SparklineSvg.show_line(stroke: "rgba(6, 182, 212, 0.5)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(6, 182, 212, 0.2)")
+|> SparklineSvg.add_marker(marker, stroke: "rgba(236, 72, 153, 0.8)", "stroke-width": 0.4)
+|> SparklineSvg.add_marker(marker_area, stroke: "rgba(236, 72, 153, 0.4)", "stroke-width": 0.4, fill: "rgba(236, 72, 153, 0.2)")
 |> SparklineSvg.to_svg!()
 ```
 
@@ -134,9 +134,9 @@ A green sparkline, on dark background, with a line, and area
 data = [4, 4, 6, 3, 2, 1, 3, 5, 7, 7, 7, 6, 9, 11, 11, 5, 7, 6, 9, 19, 19, 20, 21, 20, 17, 20, 19, 17]
 
 data
-|> SparklineSvg.new(width: 200, height: 30, smoothing: 0)
-|> SparklineSvg.show_line(color: "rgba(40, 255, 118, 0.8)", width: 0.4)
-|> SparklineSvg.show_area(color: "rgba(40, 255, 118, 0.4)")
+|> SparklineSvg.new(w: 200, h: 30, smoothing: 0)
+|> SparklineSvg.show_line(stroke: "rgba(40, 255, 118, 0.8)", "stroke-width": 0.4)
+|> SparklineSvg.show_area(fill: "rgba(40, 255, 118, 0.4)")
 |> SparklineSvg.to_svg!()
 ```
 
