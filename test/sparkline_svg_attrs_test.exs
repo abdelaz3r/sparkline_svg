@@ -58,6 +58,34 @@ defmodule SparklineSvgAttrsTest do
              ~S'<svg height="100%" viewBox="0 0 200 50" width="100%" xmlns="http://www.w3.org/2000/svg"><line data-value="4.889" fill="none" stroke="rgba(0, 0, 0, 0.5)" stroke-width="0.25" x1="2" x2="198" y1="25.0" y2="25.0" /></svg>'
   end
 
+  test "to_svg!/1 with nil attributes" do
+    # nil removes a default attribute
+    assert SparklineSvg.new([1, 2], width: nil, height: nil)
+           |> SparklineSvg.show_area(stroke: nil)
+           |> SparklineSvg.to_svg!() ==
+             ~S'<svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg"><path d="M2.0,48.0C31.4,41.1 168.6,8.9 198.0,2.0V50H2.0Z" fill="rgba(0, 0, 0, 0.1)" /></svg>'
+
+    # nil returned by a function removes the attribute for this element only
+    assert SparklineSvg.new([1, 2])
+           |> SparklineSvg.show_dots("data-max": fn {_x, y} -> if y == 2, do: "true" end)
+           |> SparklineSvg.to_svg!() ==
+             ~S'<svg height="100%" viewBox="0 0 200 50" width="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="2.0" cy="48.0" fill="black" r="1" /><circle cx="198.0" cy="2.0" data-max="true" fill="black" r="1" /></svg>'
+
+    # a nil class keeps the default attributes
+    assert SparklineSvg.new([1, 2], class: nil)
+           |> SparklineSvg.show_dots(class: nil)
+           |> SparklineSvg.to_svg!() ==
+             ~S'<svg height="100%" viewBox="0 0 200 50" width="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="2.0" cy="48.0" fill="black" r="1" /><circle cx="198.0" cy="2.0" fill="black" r="1" /></svg>'
+  end
+
+  test "to_svg!/1 with atom and String.Chars attributes" do
+    assert SparklineSvg.new([{~D[2021-01-01], 1}, {~D[2021-01-02], 2}])
+           |> SparklineSvg.show_line("stroke-linecap": :round, "data-visible": true)
+           |> SparklineSvg.show_dots("data-date": fn {date, _y} -> date end)
+           |> SparklineSvg.to_svg!() ==
+             ~S'<svg height="100%" viewBox="0 0 200 50" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M2.0,48.0C31.4,41.1 168.6,8.9 198.0,2.0" data-visible="true" fill="none" stroke="black" stroke-linecap="round" stroke-width="0.25" /><circle cx="2.0" cy="48.0" data-date="2021-01-01" fill="black" r="1" /><circle cx="198.0" cy="2.0" data-date="2021-01-02" fill="black" r="1" /></svg>'
+  end
+
   test "to_svg!/1 ignores computed attributes given as options" do
     assert SparklineSvg.new([1, 2])
            |> SparklineSvg.show_dots(cx: 5, cy: fn _ -> 5 end)

@@ -218,6 +218,13 @@ defmodule SparklineSvg do
     explicitly are always rendered, even alongside a `:class`. They are marked as **nullified** in
     the documentation.
 
+  ### Attribute values
+
+  Attribute values can be strings, numbers, atoms, or any value implementing the `String.Chars`
+  protocol. Floats are rounded according to the `:precision` option. An attribute set to `nil` is
+  not rendered, which is a way to remove a default attribute without using a class (e.g.
+  `SparklineSvg.show_area(sparkline, stroke: nil)`).
+
   ### Available options
 
   Use the following options to customize the chart:
@@ -430,8 +437,8 @@ defmodule SparklineSvg do
   @typedoc "Sorting options for the chart."
   @type sort_options :: :asc | :desc | :none
 
-  @typedoc "A generic value for an option of the chart"
-  @type option_value :: number() | String.t()
+  @typedoc "A generic value for an attribute of the chart, `nil` removes the attribute."
+  @type option_value :: number() | String.t() | atom() | String.Chars.t()
 
   @typedoc "Keyword list of options for the chart."
   @type options ::

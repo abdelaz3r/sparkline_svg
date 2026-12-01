@@ -236,6 +236,7 @@ defmodule SparklineSvg.Draw do
   @spec render_attributes(attrs(), SparklineSvg.opts()) :: iolist()
   defp render_attributes(attributes, opts) do
     attributes
+    |> Enum.reject(fn {_name, value} -> is_nil(value) end)
     |> Enum.map(fn {name, value} -> {Atom.to_string(name), cast(value, opts)} end)
     |> Enum.sort()
     |> Enum.map(fn {name, value} -> [" ", name, ~s'="', value, ~s'"'] end)
@@ -261,5 +262,5 @@ defmodule SparklineSvg.Draw do
     |> Float.to_string()
   end
 
-  defp cast(value, _opts), do: value
+  defp cast(value, _opts), do: to_string(value)
 end
