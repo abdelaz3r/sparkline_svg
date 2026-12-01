@@ -212,10 +212,11 @@ defmodule SparklineSvg do
   - **Internal options**. These options are used internally to render the chart and are mandatory.
     They are not targetable with CSS classes and must be provided even if you decide to use CSS
     classes to style the chart. They are marked as **internal** in the documentation.
-  - **Nullified when using a class options**. These options are default svg attribute that will be
-    nullified when a class option is set. The reason is that the class option is meant to be used
-    to style the chart with CSS classes, and setting the default values would override the CSS
-    classes. They are marked as **nullified** in the documentation.
+  - **Nullified when using a class option**. These are default values of SVG attributes. They are
+    not rendered when a `:class` option is set on the same element, because the class is meant to
+    style the element with CSS and the default values would override it. Attributes you pass
+    explicitly are always rendered, even alongside a `:class`. They are marked as **nullified** in
+    the documentation.
 
   ### Available options
 
@@ -363,6 +364,7 @@ defmodule SparklineSvg do
 
   """
 
+  alias SparklineSvg.Attributes
   alias SparklineSvg.Core
   alias SparklineSvg.Datapoint
   alias SparklineSvg.Draw
@@ -496,42 +498,35 @@ defmodule SparklineSvg do
 
   """
 
-  @default_opts [
-    w: 200,
-    h: 50,
-    precision: 3,
-    sort: :asc,
-    padding: 2,
-    smoothing: 0.15,
-    width: "100%",
-    height: "100%",
-    xmlns: "http://www.w3.org/2000/svg"
-  ]
+  @default_internal_opts [w: 200, h: 50, precision: 3, sort: :asc, padding: 2, smoothing: 0.15]
+  @internal_opts_keys Keyword.keys(@default_internal_opts)
+  @default_svg_attrs [width: "100%", height: "100%"]
 
   @doc since: "0.1.0"
   @spec new(datapoints()) :: t()
   @spec new(datapoints(), options()) :: t()
   def new(datapoints, options \\ []) do
-    options =
-      @default_opts
-      |> Keyword.merge(options)
-      |> Map.new()
-      |> Map.update!(:padding, &expand_padding/1)
+    {internal_opts, svg_opts} = Keyword.split(options, @internal_opts_keys)
+    internal_opts = Keyword.merge(@default_internal_opts, internal_opts)
 
-    internal_opts =
-      options
-      |> Map.take([:precision, :sort, :padding, :smoothing])
-      |> Map.put(:width, options.w)
-      |> Map.put(:height, options.h)
+    internal_opts = %{
+      width: internal_opts[:w],
+      height: internal_opts[:h],
+      precision: internal_opts[:precision],
+      sort: internal_opts[:sort],
+      padding: expand_padding(internal_opts[:padding]),
+      smoothing: internal_opts[:smoothing]
+    }
 
-    svg_opts =
-      options
-      |> Map.drop([:precision, :sort, :padding, :smoothing, :w, :h])
+    svg_attrs =
+      svg_opts
+      |> Attributes.build(@default_svg_attrs)
+      |> Map.put_new(:xmlns, "http://www.w3.org/2000/svg")
       |> Map.put_new(:viewBox, "0 0 #{internal_opts.width} #{internal_opts.height}")
 
     opts = %{
       internal: internal_opts,
-      svg: svg_opts,
+      svg: svg_attrs,
       dots: nil,
       line: nil,
       area: nil,
@@ -573,10 +568,7 @@ defmodule SparklineSvg do
   @spec show_dots(t()) :: t()
   @spec show_dots(t(), dots_options()) :: t()
   def show_dots(sparkline, options \\ []) do
-    dots_options =
-      @default_dots_opts
-      |> Keyword.merge(options)
-      |> Map.new()
+    dots_options = Attributes.build(options, @default_dots_opts)
 
     %SparklineSvg{sparkline | options: %{sparkline.options | dots: dots_options}}
   end
@@ -607,10 +599,7 @@ defmodule SparklineSvg do
   @spec show_line(t()) :: t()
   @spec show_line(t(), line_options()) :: t()
   def show_line(sparkline, options \\ []) do
-    line_options =
-      @default_line_opts
-      |> Keyword.merge(options)
-      |> Map.new()
+    line_options = Attributes.build(options, @default_line_opts)
 
     %SparklineSvg{sparkline | options: %{sparkline.options | line: line_options}}
   end
@@ -641,10 +630,7 @@ defmodule SparklineSvg do
   @spec show_area(t()) :: t()
   @spec show_area(t(), area_options()) :: t()
   def show_area(sparkline, options \\ []) do
-    area_options =
-      @default_area_opts
-      |> Keyword.merge(options)
-      |> Map.new()
+    area_options = Attributes.build(options, @default_area_opts)
 
     %SparklineSvg{sparkline | options: %{sparkline.options | area: area_options}}
   end
@@ -706,10 +692,7 @@ defmodule SparklineSvg do
   @spec set_placeholder(t(), String.t()) :: t()
   @spec set_placeholder(t(), String.t(), placeholder_options()) :: t()
   def set_placeholder(sparkline, content, options \\ []) do
-    placeholder_options =
-      @default_placeholder_opts
-      |> Keyword.merge(options)
-      |> Map.new()
+    placeholder_options = Attributes.build(options, @default_placeholder_opts)
 
     %SparklineSvg{
       sparkline
@@ -932,7 +915,7 @@ defmodule SparklineSvg do
 
   @spec expand_padding(padding()) :: opt_padding()
   defp expand_padding(padding) when is_list(padding) do
-    default = Keyword.get(@default_opts, :padding)
+    default = Keyword.get(@default_internal_opts, :padding)
 
     %{
       top: Keyword.get(padding, :top, default),

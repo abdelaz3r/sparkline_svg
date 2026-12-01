@@ -59,6 +59,7 @@ defmodule SparklineSvg.ReferenceLine do
   transformations of the data points. No further checks are performed on the returned value.
   """
 
+  alias SparklineSvg.Attributes
   alias SparklineSvg.Core
   alias SparklineSvg.Datapoint
   alias SparklineSvg.ReferenceLine
@@ -83,10 +84,7 @@ defmodule SparklineSvg.ReferenceLine do
   @spec new(SparklineSvg.ref_line()) :: ReferenceLine.t()
   @spec new(SparklineSvg.ref_line(), SparklineSvg.ref_line_options()) :: ReferenceLine.t()
   def new(type, options \\ []) do
-    options =
-      @default_opts
-      |> Keyword.merge(options)
-      |> Map.new()
+    options = Attributes.build(options, @default_opts)
 
     %ReferenceLine{type: type, value: nil, position: nil, options: options}
   end

@@ -99,6 +99,26 @@ defmodule SparklineSvgDrawTest do
              ~S'<svg class="sparkline" viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg"><path class="area" d="M2.0,48.0C31.4,41.1 168.6,8.9 198.0,2.0V50H2.0Z" /><path class="line" d="M2.0,48.0C31.4,41.1 168.6,8.9 198.0,2.0" /><circle class="dot" cx="2.0" cy="48.0" /><circle class="dot" cx="198.0" cy="2.0" /></svg>'
   end
 
+  test "to_svg!/1 with class options keeps explicitly given attributes" do
+    assert SparklineSvg.new([1, 2], class: "sparkline", width: 120, "aria-label": "Sales")
+           |> SparklineSvg.show_dots(class: "dot", r: 3)
+           |> SparklineSvg.show_line(class: "line", "stroke-dasharray": "1 1")
+           |> SparklineSvg.show_area(class: "area", opacity: 0.5)
+           |> SparklineSvg.to_svg!() ==
+             ~S'<svg aria-label="Sales" class="sparkline" viewBox="0 0 200 50" width="120" xmlns="http://www.w3.org/2000/svg"><path class="area" d="M2.0,48.0C31.4,41.1 168.6,8.9 198.0,2.0V50H2.0Z" opacity="0.5" /><path class="line" d="M2.0,48.0C31.4,41.1 168.6,8.9 198.0,2.0" stroke-dasharray="1 1" /><circle class="dot" cx="2.0" cy="48.0" r="3" /><circle class="dot" cx="198.0" cy="2.0" r="3" /></svg>'
+
+    assert SparklineSvg.new([1, 2])
+           |> SparklineSvg.add_marker(1, class: "marker", "stroke-width": 1)
+           |> SparklineSvg.show_ref_line(:max, class: "max", stroke: "red")
+           |> SparklineSvg.to_svg!() ==
+             ~S'<svg height="100%" viewBox="0 0 200 50" width="100%" xmlns="http://www.w3.org/2000/svg"><path class="marker" d="M198.0,0.0V50" stroke-width="1" /><line class="max" stroke="red" x1="2" x2="198" y1="2.0" y2="2.0" /></svg>'
+
+    assert SparklineSvg.new([])
+           |> SparklineSvg.set_placeholder("No data", class: "placeholder", y: "60%")
+           |> SparklineSvg.to_svg!() ==
+             ~S'<svg height="100%" viewBox="0 0 200 50" width="100%" xmlns="http://www.w3.org/2000/svg"><text class="placeholder" y="60%">No data</text></svg>'
+  end
+
   test "to_svg!/1 with marker" do
     assert SparklineSvg.new([1, 2])
            |> SparklineSvg.show_line("stroke-width": 1, stroke: "red")

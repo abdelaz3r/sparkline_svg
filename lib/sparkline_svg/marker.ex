@@ -1,6 +1,7 @@
 defmodule SparklineSvg.Marker do
   @moduledoc false
 
+  alias SparklineSvg.Attributes
   alias SparklineSvg.Marker
   alias SparklineSvg.Type
 
@@ -27,21 +28,11 @@ defmodule SparklineSvg.Marker do
   def new(position, options \\ [])
 
   def new(position, options) when is_tuple(position) do
-    options =
-      @default_range_opts
-      |> Keyword.merge(options)
-      |> Map.new()
-
-    %Marker{position: position, options: options}
+    %Marker{position: position, options: Attributes.build(options, @default_range_opts)}
   end
 
   def new(position, options) do
-    options =
-      @default_single_opts
-      |> Keyword.merge(options)
-      |> Map.new()
-
-    %Marker{position: position, options: options}
+    %Marker{position: position, options: Attributes.build(options, @default_single_opts)}
   end
 
   @spec clean(list(t()), SparklineSvg.x()) :: {:ok, list(t())} | {:error, atom()}
