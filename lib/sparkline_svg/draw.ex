@@ -32,7 +32,7 @@ defmodule SparklineSvg.Draw do
     render_tag("svg", attrs, content, internal_opts)
   end
 
-  @spec placeholder(SparklineSvg.opts()) :: iolist()
+  @spec placeholder(SparklineSvg.opts()) :: iodata()
   defp placeholder(%{placeholder: nil}), do: ""
 
   defp placeholder(options) do
@@ -224,7 +224,7 @@ defmodule SparklineSvg.Draw do
     ["<", name, render_attributes(attributes, opts), " />"]
   end
 
-  @spec render_tag(String.t(), attrs(), iolist(), SparklineSvg.opts()) :: iolist()
+  @spec render_tag(String.t(), attrs(), iodata(), SparklineSvg.opts()) :: iolist()
   defp render_tag(name, attributes, content, opts) when is_list(content) do
     ["<", name, render_attributes(attributes, opts), ">", content, "</", name, ">"]
   end
